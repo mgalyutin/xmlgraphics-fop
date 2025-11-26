@@ -136,6 +136,7 @@ public class FOUserAgent {
 
     private final ImageSessionContext imageSessionContext;
     private final SoftMapCache pdfObjectCache = new SoftMapCache(true);
+    private LayoutManagerMakerBuilder layoutMangerMakerBuilder;
 
     /**
      * Main constructor. <b>This constructor should not be called directly. Please use the
@@ -206,6 +207,14 @@ public class FOUserAgent {
         return newFop(outputFormat, null);
     }
 
+    public LayoutManagerMakerBuilder getLayoutMangerMakerBuilder() {
+        return layoutMangerMakerBuilder;
+    }
+
+    public FOUserAgent setLayoutMangerMakerBuilder(LayoutManagerMakerBuilder layoutMangerMakerBuilder) {
+        this.layoutMangerMakerBuilder = layoutMangerMakerBuilder;
+        return this;
+    }
 
     /**
      * Returns the resource resolver.
@@ -763,6 +772,9 @@ public class FOUserAgent {
 
     /** @see FopFactory#getLayoutManagerMakerOverride() */
     public LayoutManagerMaker getLayoutManagerMakerOverride() {
+        if (layoutMangerMakerBuilder != null) {
+            return layoutMangerMakerBuilder.create(this);
+        }
         return factory.getLayoutManagerMakerOverride();
     }
 
